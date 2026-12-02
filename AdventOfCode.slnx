@@ -13,5 +13,6 @@
     <Project Path="src/Year2023/Year2023.csproj" />
     <Project Path="src/Year2024/Year2024.csproj" />
     <Project Path="src/Year2025/Year2025.csproj" />
+    <Project Path="src/Year2026/Year2026.csproj" />
   </Folder>
 </Solution>

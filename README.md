@@ -24,6 +24,8 @@ They're all implemented as xUnit tests in C# 14 on .NET 10.
 
 2025: ⭐⭐🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜
 
+2026: 🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜
+
 ---
 
 Total solved: 124/524
