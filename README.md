@@ -24,7 +24,7 @@ They're all implemented as xUnit tests in C# 15 on .NET 11.
 
 2025: ⭐⭐🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜
 
-2026: 🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜
+2026: ⭐🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜
 
 ---
 
