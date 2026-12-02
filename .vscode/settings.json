@@ -4,5 +4,5 @@
     "**/obj": true
   },
   "gitmoji.outputType": "emoji",
-  "github.copilot.editor.enableAutoCompletions": false
+  "chat.disableAIFeatures": false
 }
