@@ -10,7 +10,7 @@ They're all implemented as xUnit tests in C# 15 on .NET 11.
 
 2018: ⭐⭐🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜
 
-2019: ⭐🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜
+2019: ⭐⭐🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜
 
 2020: ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜🔜
 
@@ -28,4 +28,4 @@ They're all implemented as xUnit tests in C# 15 on .NET 11.
 
 ---
 
-Total solved: 124/524
+Total solved: 130/548
