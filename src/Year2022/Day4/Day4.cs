@@ -1,20 +1,56 @@
+using System.Text.RegularExpressions;
+using Utilities.Extensions;
+
 namespace Year2022;
 
-public class Day4
+public partial class Day4
 {
-    //[Theory]
-    //[FileLines("data_sample.txt", 0)]
-    //[FileLines("data.txt", 0)]
-    public void Part1(IEnumerable<string> data, int result)
+    [GeneratedRegex(@"(\d+)-(\d+),(\d+)-(\d+)")]
+    private partial Regex ParseLine();
+
+    [Theory]
+    [FileData("data_sample.txt", 2)]
+    [FileData("data.txt", 475)]
+    public void Part1(string data, int result)
     {
-        throw new NotImplementedException();
+        var overlappingSections = ParseLine()
+            .Matches(data)
+            .Count(m =>
+            {
+                var (first, second) = m
+                    .Groups
+                    .Values
+                    .Skip(1)
+                    .Select(g => int.Parse(g.Value))
+                    .ToArray()
+                    .Then(s => ((s[0], s[1]), (s[2], s[3])));
+
+                return first.FullyContains(second) || second.FullyContains(first);
+            });
+
+        Assert.Equal(overlappingSections, result);
     }
 
-    //[Theory]
-    //[FileLines("data_sample.txt", 0)]
-    //[FileLines("data.txt", 0)]
-    public void Part2(IEnumerable<string> data, int result)
+    [Theory]
+    [FileData("data_sample.txt", 4)]
+    [FileData("data.txt", 825)]
+    public void Part2(string data, int result)
     {
-        throw new NotImplementedException();
+        var overlappingSections = ParseLine()
+            .Matches(data)
+            .Count(m =>
+            {
+                var (first, second) = m
+                    .Groups
+                    .Values
+                    .Skip(1)
+                    .Select(g => int.Parse(g.Value))
+                    .ToArray()
+                    .Then(s => ((s[0], s[1]), (s[2], s[3])));
+
+                return first.Overlaps(second);
+            });
+
+        Assert.Equal(overlappingSections, result);
     }
 }

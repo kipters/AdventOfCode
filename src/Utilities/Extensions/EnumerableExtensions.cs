@@ -244,6 +244,22 @@ public static class EnumerableExtensions
         }
     }
 
+    public static T[] AssertCollection<T>(this T[] sequence, Func<T[], bool> predicate)
+    {
+        ArgumentNullException.ThrowIfNull(sequence);
+        ArgumentNullException.ThrowIfNull(predicate);
+
+        return predicate(sequence) ? sequence : throw new AssertionException("Assertion failed in collection");
+    }
+
+    public static IEnumerable<T> AssertCollection<T>(this IEnumerable<T> sequence, Func<IEnumerable<T>, bool> predicate)
+    {
+        ArgumentNullException.ThrowIfNull(sequence);
+        ArgumentNullException.ThrowIfNull(predicate);
+
+        return predicate(sequence) ? sequence : throw new AssertionException("Assertion failed in collection");
+    }
+
     public static bool AllEqual<T>(this IEnumerable<T> sequence) where T : IEquatable<T>
     {
         ArgumentNullException.ThrowIfNull(sequence);
