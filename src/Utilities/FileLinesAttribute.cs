@@ -16,16 +16,18 @@ public sealed class FileLinesAttribute(string filename, params object[] passthro
         }
     }
 
+    public bool Trim { get; set; }
+
     public override IEnumerable<object[]> GetData(MethodInfo testMethod)
     {
         ArgumentNullException.ThrowIfNull(testMethod);
         var typeName = testMethod.DeclaringType!.Name;
         var path = Path.Combine(typeName, filename);
 
-        yield return [ReadLines(path), .. passthrough];
+        yield return [ReadLines(path, Trim), .. passthrough];
     }
 
-    private static IEnumerable<string> ReadLines(string filePath)
+    private static IEnumerable<string> ReadLines(string filePath, bool trim)
     {
         using var file = File.OpenRead(filePath);
         using var reader = new StreamReader(file);
@@ -36,7 +38,7 @@ public sealed class FileLinesAttribute(string filename, params object[] passthro
 
             if (line is not null)
             {
-                yield return line.Trim();
+                yield return trim ? line.Trim() : line;
             }
             else
             {
